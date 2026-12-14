@@ -31,6 +31,11 @@ $assets += [regex]::Matches($html, '<script src="([a-z0-9-]+\.js)"') |
 foreach ($asset in $assets) {
     Copy-Item -LiteralPath (Join-Path $root $asset) -Destination $app -Recurse
 }
+$simulatorDir = Join-Path $app 'simulator'
+New-Item -ItemType Directory -Path $simulatorDir -Force | Out-Null
+foreach ($asset in @('index.html', 'simulator.css', 'bed.png', 'head.png', 'engine.js', 'messages.js', 'simulator.js')) {
+    Copy-Item -LiteralPath (Join-Path (Join-Path $root 'simulator') $asset) -Destination $simulatorDir
+}
 foreach ($asset in @('host.js', 'transmission-core.js', 'README.md', 'API-AGENT.md') + $stock) {
     Copy-Item -LiteralPath (Join-Path (Join-Path $root 'plugins') $asset) -Destination $pluginDir -Recurse
 }

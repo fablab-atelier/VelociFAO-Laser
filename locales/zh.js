@@ -1,5 +1,10 @@
 'use strict';
 I18n.register('zh', {
+  "Simulateur laser": "激光模拟器",
+  "Envoyer au simulateur": "发送到模拟器",
+  "Plan enregistré dans la mémoire du simulateur.": "加工计划已保存到模拟器内存。",
+  "Le simulateur n’a pas confirmé le transfert.": "模拟器未确认传输。",
+  "Le plan dépasse la capacité de transfert du simulateur.": "计划大小超出模拟器的传输容量。",
   "Préparation laser": "激光加工准备",
   "Contrôleur USB": "USB 控制器",
   "Compatibilité USB à confirmer sur la machine.": "需要在设备上确认 USB 兼容性。",
@@ -22,7 +27,7 @@ I18n.register('zh', {
   "Profil laser invalide.": "激光配置无效。",
   "Réglages laser invalides.": "激光设置无效。",
   "help.laser.title": "激光加工准备",
-  "help.laser.effect": "为每个图层设置加工方式、速度、功率和加工次数。已设置操作的可见图层按从上到下的顺序加工。将计划导出为 JSON。",
+  "help.laser.effect": "为每个图层设置加工方式、速度、功率和加工次数。已设置操作的可见图层按从上到下的顺序加工。将计划导出为 JSON。 要测试加工计划，请将其发送到模拟器，然后在虚拟控制面板上启动作业。",
   "help.print.title": "打印图纸",
   "help.print.effect": "拖动图纸以调整它在纸张上的位置。 页面以外的内容将被裁切。 请在浏览器的打印设置中选择相同的纸张、100% 缩放和无页边距，并关闭页眉和页脚。",
   "Imprimer": "打印",

@@ -1,5 +1,10 @@
 'use strict';
 I18n.register('tr', {
+  "Simulateur laser": "Lazer simülatörü",
+  "Envoyer au simulateur": "Simülatöre gönder",
+  "Plan enregistré dans la mémoire du simulateur.": "Plan simülatör belleğine kaydedildi.",
+  "Le simulateur n’a pas confirmé le transfert.": "Simülatör aktarımı onaylamadı.",
+  "Le plan dépasse la capacité de transfert du simulateur.": "Plan simülatörün aktarım kapasitesini aşıyor.",
   "Préparation laser": "Lazer hazırlığı",
   "Contrôleur USB": "USB denetleyicisi",
   "Compatibilité USB à confirmer sur la machine.": "USB uyumluluğu makinede doğrulanmalıdır.",
@@ -22,7 +27,7 @@ I18n.register('tr', {
   "Profil laser invalide.": "Geçersiz lazer profili.",
   "Réglages laser invalides.": "Geçersiz lazer ayarları.",
   "help.laser.title": "Lazer hazırlığı",
-  "help.laser.effect": "Her katman için işlemi, hızı, gücü ve geçiş sayısını ayarlayın. İşlem atanmış görünür katmanlar yukarıdan aşağıya işlenir. Planı JSON olarak dışa aktarın.",
+  "help.laser.effect": "Her katman için işlemi, hızı, gücü ve geçiş sayısını ayarlayın. İşlem atanmış görünür katmanlar yukarıdan aşağıya işlenir. Planı JSON olarak dışa aktarın. Planı denemek için simülatöre gönderin ve işi sanal kontrol panelinden başlatın.",
   "help.print.title": "Yazdırma",
   "help.print.effect": "Çizimi sayfada konumlandırmak için sürükleyin. Sayfa dışındaki içerik kırpılacak. Tarayıcının yazdırma ayarlarında aynı kâğıdı, %100 ölçeği ve kenar boşluğu yok seçeneğini kullanın. Üst ve alt bilgileri kapatın.",
   "Imprimer": "Yazdır",

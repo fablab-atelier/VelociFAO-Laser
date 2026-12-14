@@ -1448,9 +1448,13 @@ function editLayer(name,values) {
 
 const laserDialog=$('laserDialog'), laserLayer=$('laserLayer'), laserMode=$('laserMode');
 const laserController=$('laserController'), laserSettings=$('laserSettings'), laserStatus=$('laserStatus');
+const laserSimulatorDialog=$('laserSimulatorDialog'), laserSimulatorFrame=$('laserSimulatorFrame');
+const closeLaserSimulator=$('closeLaserSimulator');
 let laserBusy=false, laserPending=false;
+let simulatorFrameReady=null, simulatorSending=false;
 laserController.replaceChildren(...LaserJob.controllers.map(model=>new Option(model,model)));
 $('openLaser').hidden=faoMode;
+$('openLaserSimulator').hidden=false;
 
 function showLaserStatus(source) {
   laserStatus.hidden=!source;
@@ -1534,7 +1538,62 @@ $('laserUp').onclick=()=>moveLaserLayer(-1);
 $('laserDown').onclick=()=>moveLaserLayer(1);
 $('closeLaser').onclick=()=>{if(!laserBusy) laserDialog.close();};
 laserDialog.addEventListener('cancel',event=>{if(laserBusy) event.preventDefault();});
-$('exportLaser').onclick=async()=>{
+
+function showLaserSimulator() {
+  if(!laserSimulatorDialog.open) laserSimulatorDialog.showModal();
+  if(!simulatorFrameReady) {
+    simulatorFrameReady=new Promise(resolve=>laserSimulatorFrame.addEventListener('load',resolve,{once:true}));
+    laserSimulatorFrame.src='simulator/index.html?lang='+encodeURIComponent(I18n.language);
+  }
+  return simulatorFrameReady;
+}
+$('openLaserSimulator').onclick=()=>showLaserSimulator();
+closeLaserSimulator.onclick=()=>{if(!simulatorSending) laserSimulatorDialog.close();};
+laserSimulatorDialog.addEventListener('cancel',event=>{if(simulatorSending) event.preventDefault();});
+
+async function sendToLaserSimulator(job) {
+  const bytes=new TextEncoder().encode(JSON.stringify(job));
+  if(bytes.length>24*1024*1024) throw Error('Le plan dépasse la capacité de transfert du simulateur.');
+  const failure='Le simulateur n’a pas confirmé le transfert.';
+  const channel=new MessageChannel(), port=channel.port1;
+  let timeout;
+  const awaitResponse=send=>new Promise((resolve,reject)=>{
+    timeout=setTimeout(()=>reject(Error(failure)),12000);
+    port.onmessage=({data})=>{
+      clearTimeout(timeout);
+      if(data?.ok) resolve();
+      else reject(Error(failure));
+    };
+    send();
+  });
+  simulatorSending=true;
+  closeLaserSimulator.disabled=true;
+  try {
+    await new Promise((resolve,reject)=>{
+      timeout=setTimeout(()=>reject(Error(failure)),12000);
+      showLaserSimulator().then(()=>{clearTimeout(timeout);resolve();});
+    });
+    const target=location.protocol==='file:'?'*':location.origin;
+    await awaitResponse(()=>laserSimulatorFrame.contentWindow.postMessage({type:'velocifao-simulator-connect'},target,[channel.port2]));
+    await awaitResponse(()=>port.postMessage({action:'begin',bytes:bytes.length}));
+    const packetSize=4096;
+    for(let offset=0;offset<bytes.length;offset+=packetSize) {
+      const data=bytes.slice(offset,offset+packetSize).buffer;
+      await awaitResponse(()=>port.postMessage({action:'chunk',offset,data},[data]));
+    }
+    await awaitResponse(()=>port.postMessage({action:'end'}));
+  } catch(error) {
+    laserSimulatorDialog.close();
+    throw error;
+  } finally {
+    clearTimeout(timeout);
+    port.close();
+    simulatorSending=false;
+    closeLaserSimulator.disabled=false;
+  }
+}
+
+async function prepareLaserOutput(send) {
   if(laserBusy) return;
   if(laserPending) {showLaserStatus('Appliquez les réglages du calque.');return;}
   const snapshot=doc, name=filename;
@@ -1542,6 +1601,7 @@ $('exportLaser').onclick=async()=>{
   const texts=(snapshot.texts??[]).filter(text=>layers.has(text.layer));
   laserBusy=true;
   $('exportLaser').disabled=true;
+  $('sendLaserSimulator').disabled=true;
   try {
     await Promise.all([...new Set(texts.map(text=>text.family))].map(prepareCadFont));
     const entities=new Map(snapshot.entities.map(entity=>[entity.id,entity]));
@@ -1549,16 +1609,24 @@ $('exportLaser').onclick=async()=>{
     const outlines=texts.flatMap(text=>TextGeometry.vectorize(text,entities,cadTextMeasure,canvas,mm));
     const job=LaserJob.build(snapshot,name,outlines);
     if(!job.operations.length) {showLaserStatus('Aucun usinage à exporter.');return;}
-    download(JSON.stringify(job,null,2),name+'-laser.json','application/json');
-    showLaserStatus('Téléchargement demandé.');
+    if(send) {
+      await sendToLaserSimulator(job);
+      showLaserStatus('Plan enregistré dans la mémoire du simulateur.');
+    } else {
+      download(JSON.stringify(job,null,2),name+'-laser.json','application/json');
+      showLaserStatus('Téléchargement demandé.');
+    }
   } catch(error) {
     laserStatus.hidden=false;
-    laserStatus.textContent=I18n.t('Export impossible · ')+error.message;
+    laserStatus.textContent=(send?'':I18n.t('Export impossible · '))+I18n.t(error.message);
   } finally {
     laserBusy=false;
     $('exportLaser').disabled=false;
+    $('sendLaserSimulator').disabled=false;
   }
-};
+}
+$('exportLaser').onclick=()=>prepareLaserOutput(false);
+$('sendLaserSimulator').onclick=()=>prepareLaserOutput(true);
 
 function stroke(p,color,width=1,dashes=[]) {
   if(p.length<2) return;
@@ -8192,7 +8260,7 @@ window.addEventListener('keydown',e=>{
     if(shortcuts.print&&keyboardChord(e)===shortcuts.print) {e.preventDefault();if(!e.repeat) printForm.requestSubmit();}
     return;
   }
-  if($('dimensionTableDialog').open||$('pluginDialog').open||$('helpDialog').open||$('aboutDialog').open||$('preferencesDialog').open||$('originDialog').open||$('importDialog').open||$('transferLayerDialog').open||$('removeLayerDialog').open||$('renameLayerDialog').open||$('calibrateRasterDialog').open||rasterImportDialog.open||exportDialog.open||laserDialog.open||
+  if($('dimensionTableDialog').open||$('pluginDialog').open||$('helpDialog').open||$('aboutDialog').open||$('preferencesDialog').open||$('originDialog').open||$('importDialog').open||$('transferLayerDialog').open||$('removeLayerDialog').open||$('renameLayerDialog').open||$('calibrateRasterDialog').open||rasterImportDialog.open||exportDialog.open||laserDialog.open||laserSimulatorDialog.open||
     faoMode&&document.querySelector('.fao-dialog[open]')) return;
   const chord=keyboardChord(e);
   const command=chord&&Object.keys(shortcuts).find(id=>shortcuts[id]===chord);

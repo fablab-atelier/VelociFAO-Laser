@@ -1,5 +1,10 @@
 'use strict';
 I18n.register('it', {
+  "Simulateur laser": "Simulatore laser",
+  "Envoyer au simulateur": "Invia al simulatore",
+  "Plan enregistré dans la mémoire du simulateur.": "Piano salvato nella memoria del simulatore.",
+  "Le simulateur n’a pas confirmé le transfert.": "Il simulatore non ha confermato il trasferimento.",
+  "Le plan dépasse la capacité de transfert du simulateur.": "Il piano supera la capacità di trasferimento del simulatore.",
   "Préparation laser": "Preparazione laser",
   "Contrôleur USB": "Controller USB",
   "Compatibilité USB à confirmer sur la machine.": "La compatibilità USB va verificata sulla macchina.",
@@ -22,7 +27,7 @@ I18n.register('it', {
   "Profil laser invalide.": "Profilo laser non valido.",
   "Réglages laser invalides.": "Impostazioni laser non valide.",
   "help.laser.title": "Preparazione laser",
-  "help.laser.effect": "Imposta operazione, velocità, potenza e passate per ogni livello. I livelli visibili con un’operazione vengono elaborati dall’alto verso il basso. Esporta il piano in JSON.",
+  "help.laser.effect": "Imposta operazione, velocità, potenza e passate per ogni livello. I livelli visibili con un’operazione vengono elaborati dall’alto verso il basso. Esporta il piano in JSON. Per provare un piano, invialo al simulatore e avvia il lavoro dal pannello di controllo virtuale.",
   "help.print.title": "Stampa del disegno",
   "help.print.effect": "Trascina il disegno per posizionarlo nella pagina. Il contenuto fuori dalla pagina verrà tagliato. Nelle impostazioni di stampa del browser, seleziona lo stesso formato carta, una scala del 100% e nessun margine. Disattiva intestazioni e piè di pagina.",
   "Imprimer": "Stampa",

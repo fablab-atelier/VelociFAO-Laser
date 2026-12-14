@@ -1,5 +1,10 @@
 'use strict';
 I18n.register('de', {
+  "Simulateur laser": "Lasersimulator",
+  "Envoyer au simulateur": "An Simulator senden",
+  "Plan enregistré dans la mémoire du simulateur.": "Plan im Speicher des Simulators gespeichert.",
+  "Le simulateur n’a pas confirmé le transfert.": "Der Simulator hat die Übertragung nicht bestätigt.",
+  "Le plan dépasse la capacité de transfert du simulateur.": "Der Plan überschreitet die Übertragungskapazität des Simulators.",
   "Préparation laser": "Laservorbereitung",
   "Contrôleur USB": "USB-Controller",
   "Compatibilité USB à confirmer sur la machine.": "Die USB-Kompatibilität muss an der Maschine geprüft werden.",
@@ -22,7 +27,7 @@ I18n.register('de', {
   "Profil laser invalide.": "Ungültiges Laserprofil.",
   "Réglages laser invalides.": "Ungültige Lasereinstellungen.",
   "help.laser.title": "Laservorbereitung",
-  "help.laser.effect": "Legen Sie Vorgang, Geschwindigkeit, Leistung und Durchgänge je Ebene fest. Sichtbare Ebenen mit einem Vorgang werden von oben nach unten bearbeitet. Exportieren Sie den Plan als JSON.",
+  "help.laser.effect": "Legen Sie Vorgang, Geschwindigkeit, Leistung und Durchgänge je Ebene fest. Sichtbare Ebenen mit einem Vorgang werden von oben nach unten bearbeitet. Exportieren Sie den Plan als JSON. Senden Sie den Plan zum Testen an den Simulator und starten Sie den Auftrag am virtuellen Bedienfeld.",
   "help.print.title": "Druck",
   "help.print.effect": "Ziehen Sie die Zeichnung an die gewünschte Stelle auf der Seite. Inhalt außerhalb der Seite wird abgeschnitten. Wählen Sie im Druckdialog des Browsers dasselbe Papierformat, 100 % Skalierung und keine Ränder. Deaktivieren Sie Kopf- und Fußzeilen.",
   "Imprimer": "Drucken",

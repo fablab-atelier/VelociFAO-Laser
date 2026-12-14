@@ -1,7 +1,7 @@
 'use strict';
 const helpFR=Object.freeze({
   "help.laser.title": "Préparation laser",
-  "help.laser.effect": "Réglez l’opération, la vitesse, la puissance et les passes de chaque calque. Les calques visibles associés à une opération sont traités de haut en bas. Exportez le plan en JSON.",
+  "help.laser.effect": "Réglez l’opération, la vitesse, la puissance et les passes de chaque calque. Les calques visibles associés à une opération sont traités de haut en bas. Exportez le plan en JSON. Pour tester un plan, envoyez-le au simulateur, puis lancez le travail depuis le pupitre virtuel.",
   "help.print.title": "Impression",
   "help.print.effect": "Ouvrez Fichier → Imprimer. Choisissez le papier et glissez le dessin dans l’aperçu. À 1:1, chaque millimètre du dessin correspond à un millimètre sur le papier. Les marges ne réduisent pas le dessin. Ce qui dépasse de la page est coupé.",
   "help.dimensionTable.title": "Cotes du dessin",

@@ -1,5 +1,10 @@
 'use strict';
 I18n.register('id', {
+  "Simulateur laser": "Simulator laser",
+  "Envoyer au simulateur": "Kirim ke simulator",
+  "Plan enregistré dans la mémoire du simulateur.": "Rencana disimpan dalam memori simulator.",
+  "Le simulateur n’a pas confirmé le transfert.": "Simulator tidak mengonfirmasi transfer.",
+  "Le plan dépasse la capacité de transfert du simulateur.": "Rencana melebihi kapasitas transfer simulator.",
   "Préparation laser": "Persiapan laser",
   "Contrôleur USB": "Pengontrol USB",
   "Compatibilité USB à confirmer sur la machine.": "Kompatibilitas USB perlu diperiksa pada mesin.",
@@ -22,7 +27,7 @@ I18n.register('id', {
   "Profil laser invalide.": "Profil laser tidak valid.",
   "Réglages laser invalides.": "Pengaturan laser tidak valid.",
   "help.laser.title": "Persiapan laser",
-  "help.laser.effect": "Atur operasi, kecepatan, daya, dan jumlah lintasan untuk setiap lapisan. Lapisan terlihat yang memiliki operasi diproses dari atas ke bawah. Ekspor rencana sebagai JSON.",
+  "help.laser.effect": "Atur operasi, kecepatan, daya, dan jumlah lintasan untuk setiap lapisan. Lapisan terlihat yang memiliki operasi diproses dari atas ke bawah. Ekspor rencana sebagai JSON. Untuk menguji rencana, kirim ke simulator, lalu jalankan dari panel kontrol virtual.",
   "help.print.title": "Pencetakan",
   "help.print.effect": "Seret gambar untuk menempatkannya pada halaman. Konten di luar halaman akan terpotong. Dalam pengaturan cetak peramban, pilih kertas yang sama, skala 100%, tanpa margin, dan nonaktifkan kepala serta kaki halaman.",
   "Imprimer": "Cetak",

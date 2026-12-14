@@ -1,5 +1,10 @@
 'use strict';
 I18n.register('cs', {
+  "Simulateur laser": "Simulátor laseru",
+  "Envoyer au simulateur": "Odeslat do simulátoru",
+  "Plan enregistré dans la mémoire du simulateur.": "Plán byl uložen do paměti simulátoru.",
+  "Le simulateur n’a pas confirmé le transfert.": "Simulátor nepotvrdil přenos.",
+  "Le plan dépasse la capacité de transfert du simulateur.": "Plán překračuje kapacitu přenosu simulátoru.",
   "Préparation laser": "Příprava laseru",
   "Contrôleur USB": "Řídicí jednotka USB",
   "Compatibilité USB à confirmer sur la machine.": "Kompatibilitu USB je třeba ověřit na stroji.",
@@ -22,7 +27,7 @@ I18n.register('cs', {
   "Profil laser invalide.": "Neplatný profil laseru.",
   "Réglages laser invalides.": "Neplatné nastavení laseru.",
   "help.laser.title": "Příprava laseru",
-  "help.laser.effect": "Pro každou vrstvu nastavte operaci, rychlost, výkon a počet průchodů. Viditelné vrstvy s operací se zpracují shora dolů. Exportujte plán ve formátu JSON.",
+  "help.laser.effect": "Pro každou vrstvu nastavte operaci, rychlost, výkon a počet průchodů. Viditelné vrstvy s operací se zpracují shora dolů. Exportujte plán ve formátu JSON. Chcete-li plán vyzkoušet, odešlete jej do simulátoru a spusťte úlohu z virtuálního ovládacího panelu.",
   "help.print.title": "Tisk",
   "help.print.effect": "Přetažením umístěte výkres na stránku. Obsah mimo stránku bude oříznut. V nastavení tisku prohlížeče vyberte stejný papír, měřítko 100 % a žádné okraje. Vypněte záhlaví a zápatí.",
   "Imprimer": "Tisknout",

@@ -1,5 +1,10 @@
 'use strict';
 const englishMessages=Object.freeze({
+  "Simulateur laser": "Laser simulator",
+  "Envoyer au simulateur": "Send to simulator",
+  "Plan enregistré dans la mémoire du simulateur.": "Plan saved in the simulator’s memory.",
+  "Le simulateur n’a pas confirmé le transfert.": "The simulator did not confirm the transfer.",
+  "Le plan dépasse la capacité de transfert du simulateur.": "The plan exceeds the simulator’s transfer capacity.",
   "Préparation laser": "Laser preparation",
   "Contrôleur USB": "USB controller",
   "Compatibilité USB à confirmer sur la machine.": "USB compatibility still to be verified on the machine.",

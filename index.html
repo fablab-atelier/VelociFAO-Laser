@@ -148,6 +148,7 @@
 </form>
 <hr><h2>Calques</h2><div id="layers"></div>
 <button id="openLaser" type="button" hidden>Préparation laser</button>
+<button id="openLaserSimulator" type="button" hidden>Simulateur laser</button>
 <form id="rasterOptions" hidden>
   <fieldset>
     <legend>Image matricielle</legend>
@@ -350,8 +351,16 @@
   <p id="laserStatus" role="status" hidden></p>
   <div class="tool-actions">
     <button id="exportLaser" type="button">Exporter le plan laser (JSON)</button>
+    <button id="sendLaserSimulator" type="button">Envoyer au simulateur</button>
     <button id="closeLaser" type="button">Fermer</button>
   </div>
+</dialog>
+<dialog id="laserSimulatorDialog" aria-labelledby="laserSimulatorTitle">
+  <div class="laser-simulator-bar">
+    <h2 id="laserSimulatorTitle">Simulateur laser</h2>
+    <button id="closeLaserSimulator" type="button">Fermer</button>
+  </div>
+  <iframe id="laserSimulatorFrame" title="Simulateur laser"></iframe>
 </dialog>
 <dialog id="exportDialog" aria-labelledby="exportTitle">
   <form id="exportForm">

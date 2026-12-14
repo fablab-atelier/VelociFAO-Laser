@@ -1,5 +1,10 @@
 'use strict';
 I18n.register('nl', {
+  "Simulateur laser": "Lasersimulator",
+  "Envoyer au simulateur": "Naar simulator verzenden",
+  "Plan enregistré dans la mémoire du simulateur.": "Het plan is opgeslagen in het geheugen van de simulator.",
+  "Le simulateur n’a pas confirmé le transfert.": "De simulator heeft de overdracht niet bevestigd.",
+  "Le plan dépasse la capacité de transfert du simulateur.": "Het plan overschrijdt de overdrachtscapaciteit van de simulator.",
   "Préparation laser": "Laservoorbereiding",
   "Contrôleur USB": "USB-controller",
   "Compatibilité USB à confirmer sur la machine.": "USB-compatibiliteit moet op de machine worden gecontroleerd.",
@@ -22,7 +27,7 @@ I18n.register('nl', {
   "Profil laser invalide.": "Ongeldig laserprofiel.",
   "Réglages laser invalides.": "Ongeldige laserinstellingen.",
   "help.laser.title": "Laservoorbereiding",
-  "help.laser.effect": "Stel per laag de bewerking, snelheid, het vermogen en het aantal gangen in. Zichtbare lagen met een bewerking worden van boven naar beneden verwerkt. Exporteer het plan als JSON.",
+  "help.laser.effect": "Stel per laag de bewerking, snelheid, het vermogen en het aantal gangen in. Zichtbare lagen met een bewerking worden van boven naar beneden verwerkt. Exporteer het plan als JSON. Stuur het plan naar de simulator om het te testen en start de taak via het virtuele bedieningspaneel.",
   "help.print.title": "Afdrukinstellingen",
   "help.print.effect": "Sleep de tekening naar de gewenste positie op het blad. Inhoud buiten de pagina wordt afgesneden. Selecteer in de afdrukinstellingen van de browser hetzelfde papier, 100% schaal en geen marges. Schakel kop- en voetteksten uit.",
   "Imprimer": "Afdrukken",

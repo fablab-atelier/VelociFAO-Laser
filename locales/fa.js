@@ -1,5 +1,10 @@
 'use strict';
 I18n.register('fa', {
+  "Simulateur laser": "شبیه‌ساز لیزر",
+  "Envoyer au simulateur": "ارسال به شبیه‌ساز",
+  "Plan enregistré dans la mémoire du simulateur.": "طرح در حافظهٔ شبیه‌ساز ذخیره شد.",
+  "Le simulateur n’a pas confirmé le transfert.": "شبیه‌ساز انتقال را تأیید نکرد.",
+  "Le plan dépasse la capacité de transfert du simulateur.": "حجم طرح بیش از ظرفیت انتقال شبیه‌ساز است.",
   "Préparation laser": "آماده‌سازی لیزر",
   "Contrôleur USB": "کنترل‌گر USB",
   "Compatibilité USB à confirmer sur la machine.": "سازگاری USB باید روی دستگاه بررسی شود.",
@@ -22,7 +27,7 @@ I18n.register('fa', {
   "Profil laser invalide.": "نمایهٔ لیزر نامعتبر است.",
   "Réglages laser invalides.": "تنظیمات لیزر نامعتبر است.",
   "help.laser.title": "آماده‌سازی لیزر",
-  "help.laser.effect": "عملیات، سرعت، توان و تعداد گذر هر لایه را تنظیم کنید. لایه‌های نمایان دارای عملیات از بالا به پایین پردازش می‌شوند. طرح را به‌صورت JSON صادر کنید.",
+  "help.laser.effect": "عملیات، سرعت، توان و تعداد گذر هر لایه را تنظیم کنید. لایه‌های نمایان دارای عملیات از بالا به پایین پردازش می‌شوند. طرح را به‌صورت JSON صادر کنید. برای آزمایش طرح، آن را به شبیه‌ساز بفرستید و کار را از صفحهٔ کنترل مجازی آغاز کنید.",
   "help.print.title": "چاپ",
   "help.print.effect": "نقشه را روی صفحه بکشید تا جای آن مشخص شود. محتوای بیرون از صفحه بریده می‌شود. در تنظیمات چاپ مرورگر، همان کاغذ، مقیاس ۱۰۰٪ و بدون حاشیه را انتخاب کنید و سربرگ و پابرگ را خاموش کنید.",
   "Imprimer": "چاپ کردن",

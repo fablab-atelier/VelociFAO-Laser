@@ -1,5 +1,10 @@
 'use strict';
 I18n.register('ja', {
+  "Simulateur laser": "レーザーシミュレーター",
+  "Envoyer au simulateur": "シミュレーターに送信",
+  "Plan enregistré dans la mémoire du simulateur.": "加工プランをシミュレーターのメモリーに保存しました。",
+  "Le simulateur n’a pas confirmé le transfert.": "シミュレーターが転送を確認できませんでした。",
+  "Le plan dépasse la capacité de transfert du simulateur.": "加工プランがシミュレーターの転送容量を超えています。",
   "Préparation laser": "レーザー加工準備",
   "Contrôleur USB": "USB コントローラー",
   "Compatibilité USB à confirmer sur la machine.": "USB の互換性は実機で確認してください。",
@@ -22,7 +27,7 @@ I18n.register('ja', {
   "Profil laser invalide.": "レーザープロファイルが無効です。",
   "Réglages laser invalides.": "レーザー設定が無効です。",
   "help.laser.title": "レーザー加工準備",
-  "help.laser.effect": "レイヤーごとに加工方法、速度、出力、パス数を設定します。加工を設定した表示レイヤーは上から順に処理されます。プランを JSON で出力します。",
+  "help.laser.effect": "レイヤーごとに加工方法、速度、出力、パス数を設定します。加工を設定した表示レイヤーは上から順に処理されます。プランを JSON で出力します。 加工プランをテストするには、シミュレーターに送信し、仮想操作パネルから加工を開始します。",
   "help.print.title": "図面の印刷",
   "help.print.effect": "図面をドラッグして用紙上の位置を調整します。 ページからはみ出した部分は切り取られます。 ブラウザーの印刷設定で同じ用紙を選び、倍率を100%、余白をなしに設定し、ヘッダーとフッターを無効にしてください。",
   "Imprimer": "印刷",

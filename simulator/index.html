@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VelociFAO Laser · Simulateur</title>
+  <link rel="stylesheet" href="simulator.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="brand-icon" aria-hidden="true">⌖</span><strong>VelociFAO <em>Laser</em></strong><span class="divider"></span><span data-text="simulator">Simulateur</span></div>
+  <div class="top-actions"><button id="demo" data-text="demo">Charger la démo</button><button id="import" data-text="import">Importer un plan</button><input id="fileInput" type="file" accept=".json,application/json" hidden></div>
+</header>
+<main>
+  <section class="machine" aria-labelledby="machineTitle">
+    <header class="section-head"><div><h1 id="machineTitle" data-text="bed">Plateau de simulation</h1><p>1 130 × 800 mm <span class="dot">·</span> <span data-text="top">Vue de dessus</span></p></div><output id="machineState" class="state"></output></header>
+    <div class="stage">
+      <div class="machine-case">
+        <div id="workbed" class="workbed">
+          <canvas id="guide" aria-hidden="true"></canvas>
+          <canvas id="marks" aria-hidden="true"></canvas>
+          <canvas id="beam" aria-hidden="true"></canvas>
+          <div id="gantry" class="gantry" aria-hidden="true"><div id="carriage" class="carriage"></div></div>
+        </div>
+      </div>
+      <div class="ruler" aria-hidden="true"><span>0</span><span>250</span><span>500</span><span>750</span><span>1 000</span><span>1 130 mm</span></div>
+    </div>
+    <div class="legend"><span><i class="swatch travel"></i><span data-text="travel">Déplacement à vide</span></span><span><i class="swatch cut"></i><span data-text="cut">Découpe</span></span><span><i class="swatch engrave"></i><span data-text="engrave">Gravure</span></span><label><input id="showPreview" type="checkbox" checked> <span data-text="showPreview">Afficher les trajectoires</span></label></div>
+    <footer class="timeline">
+      <div class="time"><span data-text="time">Temps simulé</span> <output id="elapsed">00:00</output> <span id="duration"></span></div>
+      <progress id="progress" max="1" value="0" aria-label="Avancement de la simulation" data-label="progress"></progress>
+      <label class="rate"><span data-text="rate">Lecture</span><select id="rate"><option value="0.25">0.25×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="5">5×</option><option value="10">10×</option><option value="30">30×</option><option value="60">60×</option></select></label>
+    </footer>
+  </section>
+  <section class="side" aria-labelledby="panelTitle">
+    <header class="section-head narrow"><div><h2 id="panelTitle" data-text="panel">Pupitre virtuel</h2><p id="model">644XS</p></div><span class="connection"><i></i><span data-text="virtual">USB simulé</span></span></header>
+    <div class="panel">
+      <div class="lcd">
+        <div class="lcd-head"><span id="lcdState"></span><span id="lcdFile"></span></div>
+        <div id="lcdDashboard" class="lcd-body"><canvas id="lcdPreview" width="256" height="170" aria-hidden="true"></canvas><dl>
+          <dt>X</dt><dd id="coordX">0.0</dd><dt>Y</dt><dd id="coordY">0.0</dd><dt>Z</dt><dd id="coordZ">0.0</dd><dt>U</dt><dd id="coordU">0.0</dd>
+          <dt data-text="speed">Vitesse</dt><dd id="lcdSpeed">300 mm/s</dd><dt data-text="power">Puissance</dt><dd id="lcdPower">0 %</dd>
+          <dt aria-label="Min-Power / Max-Power">Min / Max</dt><dd id="powerRange">0 / 25 %</dd>
+        </dl></div>
+        <ol id="lcdMemory" class="lcd-memory" hidden></ol>
+      </div>
+      <div class="panel-controls">
+        <div class="pad" role="group" aria-label="Déplacement manuel" data-label="jog">
+          <button type="button" class="up" data-jog="up" data-label="up" aria-label="Haut">▲</button>
+          <button type="button" class="left" data-jog="left" data-label="left" aria-label="Gauche">◀</button>
+          <button type="button" id="zu" class="zu" aria-pressed="false" data-label="zu">Z/U</button>
+          <button type="button" class="right" data-jog="right" data-label="right" aria-label="Droite">▶</button>
+          <button type="button" class="down" data-jog="down" data-label="down" aria-label="Bas">▼</button>
+        </div>
+        <div class="commands">
+          <button id="esc">Esc</button><button id="enter">Enter</button>
+          <button id="origin">Origin</button><button id="frame">Frame</button>
+          <button id="memoryKey">File</button><button id="startPause" class="primary">Start/Pause</button>
+        </div>
+      </div>
+      <div class="function-keys">
+        <button id="reset" class="reset">Reset</button><button id="pulse">Pulse</button><button data-setting="speed">Speed</button><button data-setting="min">Min-Power</button><button data-setting="max">Max-Power</button>
+      </div>
+      <div class="panel-footer"><label><span data-text="step">Pas manuel</span> <select id="jogStep"><option value="1">1 mm</option><option value="10" selected>10 mm</option><option value="50">50 mm</option><option value="100">100 mm</option></select></label><span id="axisMode">XY</span><button id="zero" data-text="machineOrigin">Origine machine</button></div>
+    </div>
+    <section class="memory" aria-labelledby="memoryTitle">
+      <header><h2 id="memoryTitle" data-text="memory">Mémoire machine</h2><span id="memoryCount">0 / 64</span></header>
+      <div id="files" class="files"></div>
+      <p id="status" role="status" class="notice"></p>
+    </section>
+  </section>
+</main>
+<dialog id="valueDialog" aria-labelledby="valueTitle"><form id="valueForm"><h2 id="valueTitle"></h2><label><span id="valueLabel"></span><input id="valueInput" type="number" step="any" required></label><div><button id="cancelValue" type="button" data-text="cancel">Annuler</button><button type="submit" class="primary" data-text="apply">Appliquer</button></div></form></dialog>
+<script src="../geometry.js"></script>
+<script src="../editing.js"></script>
+<script src="../constraints.js"></script>
+<script src="../laser-job.js"></script>
+<script src="../formats.js"></script>
+<script src="engine.js"></script>
+<script src="messages.js"></script>
+<script src="simulator.js"></script>
+</body>
+</html>

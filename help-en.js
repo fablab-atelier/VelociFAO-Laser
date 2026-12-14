@@ -1,7 +1,7 @@
 'use strict';
 const helpEN=Object.freeze({
   "help.laser.title": "Laser preparation",
-  "help.laser.effect": "Set the operation, speed, power and passes for each layer. Visible layers with a configured operation are processed from top to bottom. Export the plan as JSON.",
+  "help.laser.effect": "Set the operation, speed, power and passes for each layer. Visible layers with a configured operation are processed from top to bottom. Export the plan as JSON. To test a plan, send it to the simulator, then start the job from the virtual control panel.",
   "help.print.title": "Printing",
   "help.print.effect": "Drag the drawing to position it on the page. Content outside the page will be clipped. In the browser’s print settings, select the same paper, 100% scale and no margins, and turn off headers and footers.",
   "help.dimensionTable.title": "Drawing dimensions",

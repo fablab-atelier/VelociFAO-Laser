@@ -4,6 +4,14 @@ Préparation laser issue de Velocivector 2D CAD, distribuée sous [GNU GPL versi
 
 Dans **Calques → Préparation laser**, choisissez l’ordre d’usinage, le mode découpe ou gravure, la vitesse, la puissance et le nombre de passes. Le projet VCV conserve ces réglages. Le profil USB `644XS` est présélectionné. La préparation produit un plan JSON. L’encodage du fichier natif et le transfert USB vers la mémoire Engrav restent à intégrer.
 
+## Simulateur laser
+
+Ouvrez **Calques → Simulateur laser**, puis **Charger la démo**, ou préparez votre dessin et cliquez sur **Envoyer au simulateur**. Vous pouvez aussi ouvrir [le simulateur](simulator/index.html) séparément et importer un plan laser JSON. Le fichier reçu apparaît dans **Mémoire machine**. La mémoire est conservée dans le stockage local du navigateur quand il est disponible.
+
+Sur le pupitre, utilisez **File**, les flèches et **Enter** pour choisir un fichier. **Frame** en parcourt le cadre à vide. **Start/Pause** lance, suspend et reprend le travail. **Esc** interrompt le travail. **Reset** remet les coordonnées et le rendu à zéro. Le réglage **Lecture** accélère ou ralentit l’animation. Hors usinage, les flèches déplacent la tête et **Origin** décale l’origine du travail.
+
+Le plateau virtuel mesure **1 130 × 800 mm** avec une origine machine provisoire en bas à gauche. Le moteur trace la découpe, la gravure vectorielle et un balayage matriciel simplifié. La durée dépend des longueurs et des vitesses. Elle reste indicative, car les rampes d’accélération de la carte et les effets sur le matériau ne sont pas modélisés. Le transport USB simulé échange des paquets et des accusés entre l’application et le simulateur. La détection par Windows et la compatibilité avec Engrav Smart-Carve restent à étudier après identification de la carte et capture de la liaison réelle.
+
 ## Intégrer les mises à jour de Velocivector
 
 `origin` désigne VelociFAO Laser et `upstream` désigne le dépôt Velocivector. Dans un nouveau clone, ajoutez l’amont une seule fois.

@@ -10,9 +10,14 @@
 [data-theme="light"] #hint{background:#f3f6faf5;color:#344860}
 #exportDialog{width:min(440px,calc(100vw - 28px));max-height:calc(100vh - 28px)}
 #laserDialog{width:min(440px,calc(100vw - 28px));max-height:calc(100dvh - 28px)}
-#openLaser{margin-top:5px;width:100%}
+#openLaser,#openLaserSimulator{margin-top:5px;width:100%}
 #laserDialog select{width:min(62%,16rem)}
 #laserDialog .tool-actions{flex-wrap:wrap}
+#laserSimulatorDialog{width:min(1500px,calc(100vw - 24px));height:calc(100dvh - 24px);max-width:100%;max-height:100%;padding:0;overflow:hidden}
+#laserSimulatorDialog[open]{display:flex;flex-direction:column}
+.laser-simulator-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;border-bottom:1px solid var(--border)}
+.laser-simulator-bar h2{margin:0}
+#laserSimulatorFrame{display:block;flex:1;width:100%;min-height:0;border:0;background:#101518}
 #laserSettings{margin:12px 0}
 #laserParameters{margin:0 0 8px}
 #exportName,#exportFormat{width:62%}
