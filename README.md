@@ -1,6 +1,29 @@
-# Velocivector 2D CAD
+# VelociFAO Laser
 
-Prototype de dessin géométrique pour préparer des fichiers de découpe. Tout le traitement s’effectue sur l’ordinateur, sans service en ligne.
+Préparation laser issue de Velocivector 2D CAD, distribuée sous [GNU GPL version 3](LICENSE). Tout le traitement s’effectue sur l’ordinateur, sans service en ligne.
+
+Dans **Calques → Préparation laser**, choisissez l’ordre d’usinage, le mode découpe ou gravure, la vitesse, la puissance et le nombre de passes. Le projet VCV conserve ces réglages. Le profil USB `644XS` est présélectionné. La préparation produit un plan JSON. L’encodage du fichier natif et le transfert USB vers la mémoire Engrav restent à intégrer.
+
+## Intégrer les mises à jour de Velocivector
+
+`origin` désigne VelociFAO Laser et `upstream` désigne le dépôt Velocivector. Dans un nouveau clone, ajoutez l’amont une seule fois.
+
+```sh
+git remote add upstream https://github.com/fablab-atelier/velocivector2D.git
+```
+
+Pour intégrer une mise à jour, partez de `main` à jour, puis fusionnez l’amont dans une branche d’intégration.
+
+```sh
+git switch main
+git pull --ff-only origin main
+git fetch upstream
+git switch -c integration-velocivector
+git merge upstream/main
+node --test
+```
+
+Vérifiez aussi l’ouverture d’un ancien VCV et l’export d’un plan laser avant d’intégrer cette branche à `main`. Le plan laser est produit dans `laser-job.js`. Les points d’intégration avec Velocivector se trouvent dans le dialogue de préparation et la validation des champs laser du format VCV.
 
 ## Lancement
 
