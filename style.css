@@ -9,6 +9,12 @@
 [data-theme="light"] #workspace{background:#fbfcfe}
 [data-theme="light"] #hint{background:#f3f6faf5;color:#344860}
 #exportDialog{width:min(440px,calc(100vw - 28px));max-height:calc(100vh - 28px)}
+#laserDialog{width:min(440px,calc(100vw - 28px));max-height:calc(100dvh - 28px)}
+#openLaser{margin-top:5px;width:100%}
+#laserDialog select{width:min(62%,16rem)}
+#laserDialog .tool-actions{flex-wrap:wrap}
+#laserSettings{margin:12px 0}
+#laserParameters{margin:0 0 8px}
 #exportName,#exportFormat{width:62%}
 #exportScope{margin:12px 0;padding:5px 10px;border:1px solid var(--border);border-radius:5px}
 #exportScope label,.export-check{justify-content:flex-start}

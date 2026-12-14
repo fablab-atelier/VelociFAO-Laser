@@ -1446,6 +1446,120 @@ function editLayer(name,values) {
   commit(d=>({...d,layers:d.layers.map(l=>l.name===name?{...l,...values}:l)}));
 }
 
+const laserDialog=$('laserDialog'), laserLayer=$('laserLayer'), laserMode=$('laserMode');
+const laserController=$('laserController'), laserSettings=$('laserSettings'), laserStatus=$('laserStatus');
+let laserBusy=false, laserPending=false;
+laserController.replaceChildren(...LaserJob.controllers.map(model=>new Option(model,model)));
+$('openLaser').hidden=faoMode;
+
+function showLaserStatus(source) {
+  laserStatus.hidden=!source;
+  laserStatus.textContent=source?I18n.t(source):'';
+}
+
+function showLaserLayers(name) {
+  laserLayer.replaceChildren(...doc.layers.map((layer,index)=>{
+    const mode=layer.laser?.mode;
+    const label=mode==='cut'?'Découpe':mode==='engrave'?'Gravure':'Ignorer';
+    return new Option(`${index+1}. ${layer.name} · ${I18n.t(layer.visible?label:'Calque masqué')}`,layer.name);
+  }));
+  laserLayer.value=name;
+  $('laserUp').disabled=laserLayer.selectedIndex<=0;
+  $('laserDown').disabled=laserLayer.selectedIndex>=doc.layers.length-1;
+}
+
+function loadLaserSettings() {
+  const layer=doc.layers.find(layer=>layer.name===laserLayer.value);
+  const settings=layer.laser;
+  laserMode.value=settings?.mode??'';
+  laserMode.querySelector('[value="cut"]').disabled=Boolean(layer.raster);
+  $('laserParameters').disabled=!laserMode.value;
+  $('laserSpeed').value=settings?.speed??'';
+  $('laserPower').value=settings?.power??'';
+  $('laserPasses').value=settings?.passes??1;
+  laserPending=false;
+  showLaserStatus();
+}
+
+$('openLaser').onclick=()=>{
+  if(exporting) return;
+  laserController.value=doc.laserController??LaserJob.defaultController;
+  showLaserLayers(activeLayer);
+  loadLaserSettings();
+  laserDialog.showModal();
+};
+laserController.onchange=()=>commit(d=>({...d,laserController:laserController.value}));
+laserLayer.onchange=()=>{
+  if(laserPending) {
+    laserLayer.value=laserSettings.dataset.layer;
+    showLaserStatus('Appliquez les réglages du calque.');
+    return;
+  }
+  showLaserLayers(laserLayer.value);
+  loadLaserSettings();
+};
+laserSettings.oninput=()=>{
+  laserSettings.dataset.layer=laserLayer.value;
+  laserPending=true;
+  $('laserParameters').disabled=!laserMode.value;
+  showLaserStatus();
+};
+laserSettings.onreset=event=>{event.preventDefault();loadLaserSettings();};
+laserSettings.onsubmit=event=>{
+  event.preventDefault();
+  const name=laserLayer.value, layer=doc.layers.find(layer=>layer.name===name);
+  const settings=laserMode.value?{mode:laserMode.value,speed:$('laserSpeed').valueAsNumber,
+    power:$('laserPower').valueAsNumber,passes:$('laserPasses').valueAsNumber}:null;
+  if(settings&&!LaserJob.valid(settings,Boolean(layer.raster))) {
+    showLaserStatus('La vitesse et la puissance doivent être supérieures à zéro.');
+    return;
+  }
+  if(settings) editLayer(name,{laser:settings});
+  else if(layer.laser) commit(d=>({...d,layers:d.layers.map(l=>{
+    if(l.name!==name) return l;
+    const next={...l};delete next.laser;
+    return next;
+  })}));
+  showLaserLayers(name);
+  loadLaserSettings();
+};
+function moveLaserLayer(offset) {
+  const index=laserLayer.selectedIndex, name=laserLayer.value;
+  const layers=doc.layers.slice();
+  [layers[index],layers[index+offset]]=[layers[index+offset],layers[index]];
+  commit(d=>({...d,layers}));
+  showLaserLayers(name);
+}
+$('laserUp').onclick=()=>moveLaserLayer(-1);
+$('laserDown').onclick=()=>moveLaserLayer(1);
+$('closeLaser').onclick=()=>{if(!laserBusy) laserDialog.close();};
+laserDialog.addEventListener('cancel',event=>{if(laserBusy) event.preventDefault();});
+$('exportLaser').onclick=async()=>{
+  if(laserBusy) return;
+  if(laserPending) {showLaserStatus('Appliquez les réglages du calque.');return;}
+  const snapshot=doc, name=filename;
+  const layers=new Set(snapshot.layers.filter(layer=>layer.visible&&layer.laser&&!layer.raster).map(layer=>layer.name));
+  const texts=(snapshot.texts??[]).filter(text=>layers.has(text.layer));
+  laserBusy=true;
+  $('exportLaser').disabled=true;
+  try {
+    await Promise.all([...new Set(texts.map(text=>text.family))].map(prepareCadFont));
+    const entities=new Map(snapshot.entities.map(entity=>[entity.id,entity]));
+    const canvas=document.createElement('canvas'), mm=Formats.millimeters[snapshot.units];
+    const outlines=texts.flatMap(text=>TextGeometry.vectorize(text,entities,cadTextMeasure,canvas,mm));
+    const job=LaserJob.build(snapshot,name,outlines);
+    if(!job.operations.length) {showLaserStatus('Aucun usinage à exporter.');return;}
+    download(JSON.stringify(job,null,2),name+'-laser.json','application/json');
+    showLaserStatus('Téléchargement demandé.');
+  } catch(error) {
+    laserStatus.hidden=false;
+    laserStatus.textContent=I18n.t('Export impossible · ')+error.message;
+  } finally {
+    laserBusy=false;
+    $('exportLaser').disabled=false;
+  }
+};
+
 function stroke(p,color,width=1,dashes=[]) {
   if(p.length<2) return;
   context.beginPath();context.moveTo(...p[0]);
@@ -7690,13 +7804,13 @@ const helpSections={
   draw:'select poly tangentPoly rect rectCenter circle arc arcThree polygon ellipse slot bezier point origin offset text dimension dimensionTable transmissions workshopBuilder'.split(' '),
   constraints:'constraintWorkflow horizontal vertical coincident midpoint parallel collinear radial perpendicular equal tangent symmetry locked'.split(' '),
   modify:'transform move scale rotate mirror reverse explode close autoClose fillet scissors'.split(' '),
-  workspace:'shortcutPanel layers groups construction precision rasterLayer calibrateRaster rotateRaster alignRasterOrigin'.split(' '),
+  workspace:'shortcutPanel layers laser groups construction precision rasterLayer calibrateRaster rotateRaster alignRasterOrigin'.split(' '),
   vector:'vectorPreview recognition autoConstraints junction overlaps vectorApply'.split(' '),
   image:'imagePreview brightness colors scan crop perspective straighten'.split(' '),
   files:'native print exportVector exportRaster preferences'.split(' '),
 };
 const helpGlyphs={dimensionTable:'▤',shortcutPanel:'⌨',
-  constraintWorkflow:'◇',layers:'▤',groups:'▣',construction:'┄',rasterLayer:'▧',vectorPreview:'▱',
+  constraintWorkflow:'◇',layers:'▤',laser:'◎',groups:'▣',construction:'┄',rasterLayer:'▧',vectorPreview:'▱',
   recognition:'⌁',autoConstraints:'⊥',junction:'⋈',overlaps:'▣',vectorApply:'↳',
   imagePreview:'▧',brightness:'☼',colors:'◐',scan:'▦',crop:'⌗',perspective:'⏢',
   straighten:'∠',print:'▣',native:'▤',exportVector:'↗',exportRaster:'↗',preferences:'⚙',transmissions:'⚙',workshopBuilder:'⚙'
@@ -7765,7 +7879,7 @@ function showHelpSection(section) {
   for(const button of $('helpSections').children)
     button.setAttribute('aria-pressed',String(button.dataset.helpSection===section));
   $('helpSectionTitle').textContent=I18n.t('help.section.'+section);
-  $('helpCards').replaceChildren(...helpSections[section].filter(id=>!faoMode||id!=='print').map(id=>{
+  $('helpCards').replaceChildren(...helpSections[section].filter(id=>!faoMode||!['print','laser'].includes(id)).map(id=>{
     const card=document.createElement('li'), icon=document.createElement('span');
     const text=document.createElement('div'), title=document.createElement('h4'), effect=document.createElement('p');
     icon.className='help-icon';
@@ -8078,7 +8192,7 @@ window.addEventListener('keydown',e=>{
     if(shortcuts.print&&keyboardChord(e)===shortcuts.print) {e.preventDefault();if(!e.repeat) printForm.requestSubmit();}
     return;
   }
-  if($('dimensionTableDialog').open||$('pluginDialog').open||$('helpDialog').open||$('aboutDialog').open||$('preferencesDialog').open||$('originDialog').open||$('importDialog').open||$('transferLayerDialog').open||$('removeLayerDialog').open||$('renameLayerDialog').open||$('calibrateRasterDialog').open||rasterImportDialog.open||exportDialog.open||
+  if($('dimensionTableDialog').open||$('pluginDialog').open||$('helpDialog').open||$('aboutDialog').open||$('preferencesDialog').open||$('originDialog').open||$('importDialog').open||$('transferLayerDialog').open||$('removeLayerDialog').open||$('renameLayerDialog').open||$('calibrateRasterDialog').open||rasterImportDialog.open||exportDialog.open||laserDialog.open||
     faoMode&&document.querySelector('.fao-dialog[open]')) return;
   const chord=keyboardChord(e);
   const command=chord&&Object.keys(shortcuts).find(id=>shortcuts[id]===chord);
@@ -8231,6 +8345,7 @@ function refreshInterfaceLanguage() {
   showRecentProjects();
   if(typeof VelocivectorPlugins!=='undefined') VelocivectorPlugins.refresh();
   if($('helpDialog').open) showHelpSection(activeHelpSection);
+  if(laserDialog.open) showLaserLayers(laserLayer.value);
   renderedLayers=null;
   $('toolName').textContent=I18n.t(definitions[tool][1]);
   $('help').textContent=toolHint(tool);

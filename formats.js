@@ -3,6 +3,7 @@ const createFormats=()=>{
   const geometry = typeof module==='undefined' ? G : require('./geometry.js');
   const editing = typeof module==='undefined' ? Edit : require('./editing.js');
   const formal = typeof module==='undefined' ? Formal : require('./constraints.js');
+  const laser = typeof module==='undefined' ? LaserJob : require('./laser-job.js');
   const units = ['Sans unité','pouce','pied','mile','mm','cm','m','km','micropouce','mil','yard','ångström','nm','µm','dm','dam','hm','gigamètre','UA','année-lumière','parsec','pied US','pouce US','yard US','mile US'];
   const millimeters = [1,25.4,304.8,1609344,1,10,1000,1e6,.0000254,.0254,914.4,1e-7,1e-6,.001,100,1e4,1e5,1e12,149597870700000,9.4607304725808e18,3.085677581491367e19,1200000/3937,100000/3937,3600000/3937,6336000000/3937];
   const empty = () => ({version:1,units:4,layers:[{name:'0',color:'#000000',visible:true}],entities:[]});
@@ -69,6 +70,7 @@ const createFormats=()=>{
 
   function validateNative(doc) {
     if(doc?.version!==1 || !Number.isInteger(doc.units) || !units[doc.units] || !Array.isArray(doc.layers) || !Array.isArray(doc.entities)) throw Error('Format de projet incompatible.');
+    if(doc.laserController!==undefined&&!laser.controllers.includes(doc.laserController)) throw Error('Profil laser invalide.');
     if(doc.pluginData!==undefined&&(!doc.pluginData||typeof doc.pluginData!=='object'||Array.isArray(doc.pluginData)||
       Object.keys(doc.pluginData).some(id=>!/^[a-z][a-z0-9-]{0,47}$/.test(id))||JSON.stringify(doc.pluginData).length>2000000))
       throw Error('Format de projet incompatible.');
@@ -76,6 +78,7 @@ const createFormats=()=>{
     for(const l of doc.layers) {
       if(!l || typeof l.name!=='string' || !l.name.trim() || /[\r\n]/.test(l.name) || names.has(l.name) || !/^#[\da-f]{6}$/i.test(l.color) || typeof l.visible!=='boolean') throw Error('Calque invalide.');
       names.add(l.name);
+      if(l.laser!==undefined&&!laser.valid(l.laser,Boolean(l.raster))) throw Error('Réglages laser invalides.');
       if(l.raster!==undefined) {
         const image=l.raster, size=image&&image.source===undefined?pngSize(image.png):null;
         const validSource=image&&(image.source===undefined?

@@ -147,6 +147,7 @@
   <div class="tool-actions"><button id="moveCadText" type="button">Repositionner le texte</button><button id="deleteCadText" type="button">Supprimer le texte</button></div>
 </form>
 <hr><h2>Calques</h2><div id="layers"></div>
+<button id="openLaser" type="button" hidden>Préparation laser</button>
 <form id="rasterOptions" hidden>
   <fieldset>
     <legend>Image matricielle</legend>
@@ -325,6 +326,33 @@
   </form>
 </dialog>
 <div id="printOutput"></div>
+<dialog id="laserDialog" aria-labelledby="laserTitle">
+  <h2 id="laserTitle">Préparation laser</h2>
+  <label>Contrôleur USB <select id="laserController"></select></label>
+  <p>Compatibilité USB à confirmer sur la machine.</p>
+  <label>Ordre d’usinage <select id="laserLayer"></select></label>
+  <div class="tool-actions">
+    <button id="laserUp" type="button">Monter le calque</button>
+    <button id="laserDown" type="button">Descendre le calque</button>
+  </div>
+  <form id="laserSettings">
+    <label>Opération <select id="laserMode">
+      <option value="">Ignorer</option><option value="cut">Découpe</option><option value="engrave">Gravure</option>
+    </select></label>
+    <fieldset id="laserParameters" disabled>
+      <label>Vitesse (mm/s) <input id="laserSpeed" type="number" min="0" step="any" required></label>
+      <label>Puissance (%) <input id="laserPower" type="number" min="0" max="100" step="any" required></label>
+      <label>Passes <input id="laserPasses" type="number" min="1" step="1" value="1" required></label>
+    </fieldset>
+    <button type="submit">Appliquer</button>
+    <button type="reset">Annuler l’opération</button>
+  </form>
+  <p id="laserStatus" role="status" hidden></p>
+  <div class="tool-actions">
+    <button id="exportLaser" type="button">Exporter le plan laser (JSON)</button>
+    <button id="closeLaser" type="button">Fermer</button>
+  </div>
+</dialog>
 <dialog id="exportDialog" aria-labelledby="exportTitle">
   <form id="exportForm">
     <h2 id="exportTitle">Export rapide</h2>
@@ -659,7 +687,7 @@
     </svg>
   </button>
 </dialog>
-<script src="locale-en.js"></script><script src="help-fr.js"></script><script src="help-en.js"></script><script src="i18n.js"></script><script src="geometry.js"></script><script src="editing.js"></script><script src="constraints.js"></script><script src="formats.js"></script><script src="cursors.js"></script><script src="importing.js"></script><script src="numeric.js"></script><script src="dimension-table.js"></script><script src="raster-editing.js"></script><script src="text-geometry.js"></script><script src="project-history.js"></script><script src="recent-projects.js"></script><script src="brand-preview.js"></script><script src="app.js"></script><script src="plugins/host.js"></script>
+<script src="locale-en.js"></script><script src="help-fr.js"></script><script src="help-en.js"></script><script src="i18n.js"></script><script src="geometry.js"></script><script src="editing.js"></script><script src="constraints.js"></script><script src="laser-job.js"></script><script src="formats.js"></script><script src="cursors.js"></script><script src="importing.js"></script><script src="numeric.js"></script><script src="dimension-table.js"></script><script src="raster-editing.js"></script><script src="text-geometry.js"></script><script src="project-history.js"></script><script src="recent-projects.js"></script><script src="brand-preview.js"></script><script src="app.js"></script><script src="plugins/host.js"></script>
 </body></html>
 
 
